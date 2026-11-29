@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a quantum computer is built and how it solves a problem</title>
+  <link rel="stylesheet" href="../assets/planck.css">
+<style>
+  :root { --ink:#1f2933; --mute:#5f6b76; --line:#9aa5b1; --cold:#2b6cb0; --warm:#c05621; --acc:#b7791f; --bg:#fbfaf7; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:1280px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:0 0 4px; font-weight:600; }
+  .sub { color:var(--mute); font-size:14px; margin:0 0 12px; }
+  .stage { background:var(--card); border:1px solid #e3ded3; border-radius:8px; }
+  svg { width:100%; height:auto; display:block; }
+  svg text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:var(--ink); }
+  .s { opacity:0; transition:opacity .6s ease; pointer-events:none; }
+  .s.on { opacity:1; }
+  .focus { fill:none; stroke:var(--acc); stroke-width:3; stroke-dasharray:10 6; rx:10; transition:all .5s ease; }
+  .cap { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:12px; }
+  @media (max-width:760px){ .cap{ grid-template-columns:1fr; } }
+  .box { background:var(--card); border:1px solid #e3ded3; border-radius:8px; padding:12px 14px; }
+  .box h2 { font-size:17px; margin:0 0 6px; }
+  .box p { margin:0 0 8px; font-size:15px; line-height:1.5; }
+  .tag { display:inline-block; font:12px/1 -apple-system, Helvetica, Arial, sans-serif; padding:4px 7px; border-radius:4px; background:#edf2f7; color:#2d3748; }
+  .tag.warn { background:#fefcbf; color:#744210; }
+  .ctl { display:flex; gap:8px; align-items:center; margin:12px 0 0; flex-wrap:wrap; }
+  button { font:14px -apple-system, Helvetica, Arial, sans-serif; padding:8px 14px; border:1px solid #b8b2a4; background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { background:#f3efe4; }
+  .dots { display:flex; gap:6px; margin-left:8px; }
+  .dot { width:12px; height:12px; border-radius:50%; background:#d9d3c3; border:0; padding:0; }
+  .dot.on { background:var(--acc); }
+  .key { font:13px -apple-system, Helvetica, Arial, sans-serif; color:var(--mute); }
+</style>
+</head>
+<body>
+<!--planck-chrome--><a class="pk-badge" href="../index.html" title="Back to the PLANCK field guide"><span class="pk-logo">◂ PLANCK</span><span class="pk-code">5.5</span></a><script defer src="../assets/planck-companion.js" data-pk-code="5.5"></script><!--/planck-chrome-->
+<div class="wrap">
+  <h1>How a quantum computer is built, and how it solves a problem</h1>
+  <p class="sub">Eight steps. Each one adds to the last. The picture is a superconducting machine, drawn as a schematic and not to scale.</p>
+
+  <div class="stage">
+  <svg id="svg" viewBox="0 0 1280 720" role="img" aria-label="Step by step schematic of a superconducting quantum computer">
+    <defs>
+      <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6b76"/></marker>
+    </defs>
+
+    <!-- STEP 1: the question and the ordinary computer -->
+    <g class="s" data-s="1">
+      <rect x="890" y="30" width="360" height="180" rx="8" fill="#f7fafc" stroke="#9aa5b1" stroke-width="2"/>
+      <text x="1070" y="58" text-anchor="middle" font-size="16" font-weight="600">Ordinary computer</text>
+      <rect x="915" y="72" width="310" height="96" rx="4" fill="#fff" stroke="#cbd5e0"/>
+      <text x="930" y="98" font-size="14" fill="#5f6b76">You type the question:</text>
+      <text x="930" y="124" font-size="16" font-weight="600">"What are the factors of 15?"</text>
+      <text x="930" y="150" font-size="13" fill="#5f6b76">(or: find the best route, model a molecule)</text>
+      <text x="1070" y="194" text-anchor="middle" font-size="13" fill="#5f6b76">You always start and finish here</text>
+    </g>
+
+    <!-- STEP 2: the qubits on a chip -->
+    <g class="s" data-s="2">
+      <rect x="620" y="290" width="240" height="280" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="740" y="314" text-anchor="middle" font-size="15" font-weight="600">Zoom in on the chip</text>
+      <!-- couplers -->
+      <g stroke="#2b6cb0" stroke-width="3">
+        <line x1="660" y1="370" x2="740" y2="370"/><line x1="740" y1="370" x2="820" y2="370"/>
+        <line x1="660" y1="450" x2="740" y2="450"/><line x1="740" y1="450" x2="820" y2="450"/>
+        <line x1="660" y1="370" x2="660" y2="450"/><line x1="740" y1="370" x2="740" y2="450"/><line x1="820" y1="370" x2="820" y2="450"/>
+      </g>
+      <g fill="#fff" stroke="#2b6cb0" stroke-width="3">
+        <circle cx="660" cy="370" r="20"/><circle cx="740" cy="370" r="20"/><circle cx="820" cy="370" r="20"/>
+        <circle cx="660" cy="450" r="20"/><circle cx="740" cy="450" r="20"/><circle cx="820" cy="450" r="20"/>
+      </g>
+      <g stroke="#2b6cb0" stroke-width="3"><line x1="652" y1="370" x2="668" y2="370"/><line x1="732" y1="370" x2="748" y2="370"/><line x1="812" y1="370" x2="828" y2="370"/><line x1="652" y1="450" x2="668" y2="450"/><line x1="732" y1="450" x2="748" y2="450"/><line x1="812" y1="450" x2="828" y2="450"/></g>
+      <text x="740" y="508" text-anchor="middle" font-size="13">Each circle is one qubit:</text>
+      <text x="740" y="526" text-anchor="middle" font-size="13">a tiny loop of metal etched on a chip.</text>
+      <text x="740" y="550" text-anchor="middle" font-size="12" fill="#5f6b76">Lines are couplers between qubits.</text>
+      <!-- the real chip, small, at the bottom of the fridge -->
+      <rect x="338" y="527" width="44" height="36" rx="3" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+      <circle cx="350" cy="539" r="3" fill="#2b6cb0"/><circle cx="360" cy="539" r="3" fill="#2b6cb0"/><circle cx="370" cy="539" r="3" fill="#2b6cb0"/>
+      <circle cx="350" cy="551" r="3" fill="#2b6cb0"/><circle cx="360" cy="551" r="3" fill="#2b6cb0"/><circle cx="370" cy="551" r="3" fill="#2b6cb0"/>
+      <line x1="382" y1="527" x2="620" y2="300" stroke="#2b6cb0" stroke-dasharray="4 4"/>
+      <line x1="382" y1="563" x2="620" y2="560" stroke="#2b6cb0" stroke-dasharray="4 4"/>
+    </g>
+
+    <!-- STEP 3: the fridge -->
+    <g class="s" data-s="3">
+      <rect x="170" y="80" width="380" height="510" fill="none" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="3 5"/>
+      <g fill="#e2e8f0" stroke="#5f6b76" stroke-width="2">
+        <rect x="190" y="80" width="340" height="10"/>
+        <rect x="205" y="170" width="310" height="10"/>
+        <rect x="225" y="250" width="270" height="10"/>
+        <rect x="245" y="330" width="230" height="10"/>
+        <rect x="265" y="410" width="190" height="10"/>
+        <rect x="285" y="490" width="150" height="10" fill="#bee3f8"/>
+      </g>
+      <g stroke="#9aa5b1" stroke-width="3">
+        <line x1="215" y1="90" x2="215" y2="170"/><line x1="505" y1="90" x2="505" y2="170"/>
+        <line x1="235" y1="180" x2="235" y2="250"/><line x1="485" y1="180" x2="485" y2="250"/>
+        <line x1="255" y1="260" x2="255" y2="330"/><line x1="465" y1="260" x2="465" y2="330"/>
+        <line x1="275" y1="340" x2="275" y2="410"/><line x1="445" y1="340" x2="445" y2="410"/>
+        <line x1="295" y1="420" x2="295" y2="490"/><line x1="425" y1="420" x2="425" y2="490"/>
+      </g>
+      <line x1="360" y1="500" x2="360" y2="527" stroke="#5f6b76" stroke-width="3"/>
+      <g font-size="13" text-anchor="end">
+        <text x="162" y="90">Room: 300 K</text>
+        <text x="162" y="180">about 50 K</text>
+        <text x="162" y="260">about 4 K</text>
+        <text x="162" y="340">about 1 K</text>
+        <text x="162" y="420">about 0.1 K</text>
+        <text x="162" y="500" font-weight="700" fill="#2b6cb0">about 0.01 K</text>
+      </g>
+      <text x="360" y="612" text-anchor="middle" font-size="13" fill="#5f6b76">Dilution refrigerator inside a vacuum can. Colder at every step down.</text>
+    </g>
+
+    <!-- STEP 4: wires in -->
+    <g class="s" data-s="4">
+      <rect x="620" y="20" width="240" height="220" rx="8" fill="#fffaf0" stroke="#c05621" stroke-width="2"/>
+      <text x="740" y="46" text-anchor="middle" font-size="15" font-weight="600">Control electronics</text>
+      <text x="740" y="64" text-anchor="middle" font-size="12" fill="#5f6b76">room temperature</text>
+      <rect x="640" y="76" width="200" height="30" rx="4" fill="#fff" stroke="#c05621"/>
+      <text x="740" y="96" text-anchor="middle" font-size="13">Microwave pulse generators</text>
+      <path d="M620,40 H330 V520" fill="none" stroke="#c05621" stroke-width="2"/>
+      <path d="M620,52 H345 V520" fill="none" stroke="#c05621" stroke-width="2"/>
+      <g fill="#fff" stroke="#c05621" stroke-width="2">
+        <rect x="322" y="150" width="30" height="14"/><rect x="322" y="230" width="30" height="14"/>
+        <rect x="322" y="390" width="30" height="14"/><rect x="322" y="470" width="30" height="14"/>
+      </g>
+      <text x="337" y="161" text-anchor="middle" font-size="9">att</text><text x="337" y="241" text-anchor="middle" font-size="9">att</text>
+      <text x="337" y="401" text-anchor="middle" font-size="9">att</text><text x="337" y="481" text-anchor="middle" font-size="9">att</text>
+      <line x1="890" y1="120" x2="862" y2="120" stroke="#5f6b76" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="740" y="130" text-anchor="middle" font-size="12" fill="#5f6b76">Gates are timed bursts of microwaves</text>
+    </g>
+
+    <!-- STEP 5: wires out -->
+    <g class="s" data-s="5">
+      <path d="M400,520 V64 H620" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+      <rect x="388" y="496" width="24" height="16" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="400" y="508" text-anchor="middle" font-size="9">amp</text>
+      <rect x="388" y="236" width="24" height="16" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="400" y="248" text-anchor="middle" font-size="9">amp</text>
+      <rect x="640" y="150" width="200" height="34" rx="4" fill="#fff" stroke="#2b6cb0"/>
+      <text x="740" y="171" text-anchor="middle" font-size="13">Readout: signal in, 0 or 1 out</text>
+      <rect x="640" y="194" width="200" height="30" rx="4" fill="#fff" stroke="#c05621"/>
+      <text x="740" y="214" text-anchor="middle" font-size="13">Sent up to the computer</text>
+    </g>
+
+    <!-- STEP 6: software stack -->
+    <g class="s" data-s="6">
+      <g fill="#fff" stroke="#5f6b76" stroke-width="2">
+        <rect x="20" y="620" width="190" height="80" rx="6"/><rect x="230" y="620" width="190" height="80" rx="6"/>
+        <rect x="440" y="620" width="190" height="80" rx="6"/><rect x="650" y="620" width="190" height="80" rx="6"/>
+        <rect x="860" y="620" width="190" height="80" rx="6"/><rect x="1070" y="620" width="190" height="80" rx="6"/>
+      </g>
+      <g stroke="#5f6b76" stroke-width="2" marker-end="url(#ar)">
+        <line x1="210" y1="660" x2="228" y2="660"/><line x1="420" y1="660" x2="438" y2="660"/>
+        <line x1="630" y1="660" x2="648" y2="660"/><line x1="840" y1="660" x2="858" y2="660"/>
+        <line x1="1050" y1="660" x2="1068" y2="660"/>
+      </g>
+      <g font-size="15" font-weight="600" text-anchor="middle">
+        <text x="115" y="650">1 Problem</text><text x="325" y="650">2 Circuit</text><text x="535" y="650">3 Compile</text>
+        <text x="745" y="650">4 Pulses</text><text x="955" y="650">5 Shots</text><text x="1165" y="650">6 Answer</text>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="#5f6b76">
+        <text x="115" y="672">Say it in a form</text><text x="115" y="688">the machine can take</text>
+        <text x="325" y="672">A short list of</text><text x="325" y="688">quantum steps</text>
+        <text x="535" y="672">Fit the steps to</text><text x="535" y="688">this chip's wiring</text>
+        <text x="745" y="672">Turn steps into</text><text x="745" y="688">microwave bursts</text>
+        <text x="955" y="672">Run it hundreds</text><text x="955" y="688">of times</text>
+        <text x="1165" y="672">Ordinary computer</text><text x="1165" y="688">checks and reads it</text>
+      </g>
+    </g>
+
+    <!-- STEP 7: histogram -->
+    <g class="s" data-s="7">
+      <rect x="890" y="230" width="360" height="180" rx="8" fill="#f7fafc" stroke="#9aa5b1" stroke-width="2"/>
+      <text x="1070" y="254" text-anchor="middle" font-size="14" font-weight="600">1,000 runs, counted (illustrative)</text>
+      <line x1="920" y1="380" x2="1230" y2="380" stroke="#5f6b76"/>
+      <g fill="#2b6cb0">
+        <rect x="940" y="285" width="40" height="95"/><rect x="1010" y="372" width="40" height="8"/>
+        <rect x="1080" y="376" width="40" height="4"/><rect x="1150" y="288" width="40" height="92"/>
+      </g>
+      <g font-size="12" text-anchor="middle">
+        <text x="960" y="396">00</text><text x="1030" y="396">01</text><text x="1100" y="396">10</text><text x="1170" y="396">11</text>
+        <text x="960" y="278">49%</text><text x="1170" y="278">48%</text>
+      </g>
+          </g>
+
+    <!-- STEP 8: error correction -->
+    <g class="s" data-s="8">
+      <rect x="890" y="430" width="360" height="170" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+      <text x="1070" y="452" text-anchor="middle" font-size="14" font-weight="600">17 noisy qubits guard 1 good qubit</text>
+      <g fill="#fff" stroke="#2f855a" stroke-width="2.5">
+        <circle cx="1000" cy="485" r="8"/><circle cx="1040" cy="485" r="8"/><circle cx="1080" cy="485" r="8"/>
+        <circle cx="1000" cy="525" r="8"/><circle cx="1040" cy="525" r="8"/><circle cx="1080" cy="525" r="8"/>
+        <circle cx="1000" cy="565" r="8"/><circle cx="1040" cy="565" r="8"/><circle cx="1080" cy="565" r="8"/>
+      </g>
+      <g fill="#68d391" stroke="#2f855a" stroke-width="1.5">
+        <rect x="1013" y="498" width="14" height="14"/><rect x="1053" y="498" width="14" height="14"/>
+        <rect x="1013" y="538" width="14" height="14"/><rect x="1053" y="538" width="14" height="14"/>
+        <rect x="1053" y="458" width="14" height="14"/><rect x="1013" y="578" width="14" height="14"/>
+        <rect x="963" y="538" width="14" height="14"/><rect x="1103" y="498" width="14" height="14"/>
+      </g>
+      <g font-size="11" fill="#5f6b76">
+        <text x="1135" y="490">circle: holds data</text>
+        <text x="1135" y="508">square: error check</text>
+        <text x="1135" y="540">The checks run all</text>
+        <text x="1135" y="556">the time and never</text>
+        <text x="1135" y="572">read the answer</text>
+      </g>
+    </g>
+
+    <rect id="focus" class="focus" x="890" y="30" width="360" height="180"/>
+  </svg>
+  </div>
+
+  <div class="ctl">
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+    <button id="play">Play all</button>
+    <div class="dots" id="dots"></div>
+    <span class="key">Arrow keys also work</span>
+  </div>
+
+  <div class="cap">
+    <div class="box"><h2 id="t"></h2><p id="a"></p><p id="b"></p></div>
+    <div class="box"><p><strong>How we know</strong></p><p id="c"></p><span class="tag" id="tag"></span></div>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+ {t:"1. Start with a question you can type",
+  f:[890,30,360,180],
+  a:"A quantum computer is never used alone. You ask the question on an ordinary computer, and the answer comes back to the same place.",
+  b:"The quantum part is a specialist component, like a graphics card for a narrow set of jobs.",
+  c:"This describes how every current machine is used. Nothing here is contested.", g:"Textbook"},
+ {t:"2. The qubits live on a small chip",
+  f:[610,285,260,290],
+  a:"Each qubit is a tiny circuit of metal etched on a chip. Neighbouring qubits are linked by couplers, so they can act together.",
+  b:"The circles here are drawn large so you can see them. On the real chip they are very small, and the whole chip is something you could hold between two fingers.",
+  c:"This is the superconducting design used by several large makers. Trapped-ion, neutral-atom and photonic machines look different but follow the same later steps.", g:"Textbook"},
+ {t:"3. Cool it until it behaves",
+  f:[20,66,545,566],
+  a:"The chip hangs at the bottom of a refrigerator that steps down in temperature, level by level, to about 0.01 K. That is colder than outer space, which is about 3 K.",
+  b:"Heat shakes the qubits and destroys the fragile balance of amplitudes that interference needs. Cold keeps them still long enough to run a short program.",
+  c:"The temperatures are rounded figures for a dilution refrigerator. Exact stage temperatures differ between makers.", g:"Textbook, figures rounded"},
+ {t:"4. Wires carry instructions in",
+  f:[315,30,55,500],
+  a:"Control electronics at room temperature make timed bursts of microwaves. Each burst is a gate: a small, exact change to one or two qubits.",
+  b:"The wires pass through attenuators at each cold level. Those cut down the heat and electrical noise that would otherwise travel down the wire and disturb the qubits.",
+  c:"Gates as microwave pulses, and attenuators on the way down, are standard for this design.", g:"Textbook"},
+ {t:"5. Wires carry the result out",
+  f:[380,55,50,470],
+  a:"At the end of the program each qubit is measured. The signal is faint, so amplifiers on the way up make it strong enough to read.",
+  b:"The reading is always a plain 0 or 1. You never see the amplitudes, only the counts of 0s and 1s over many runs.",
+  c:"Amplifier stages at the coldest level and the 4 K level are standard. I have not drawn every real component.", g:"Textbook, simplified"},
+ {t:"6. A problem is turned into pulses",
+  f:[10,610,1260,100],
+  a:"Software turns your question into a short list of quantum steps, fits them to this chip's actual layout, and then into the microwave bursts of step 4.",
+  b:"This is the part a user sees. You write steps in a programming library. The machine's wiring stays hidden.",
+  c:"This is the usual order of work on current cloud machines. Names for each stage vary between companies.", g:"Textbook"},
+ {t:"7. Run it many times, then count",
+  f:[880,220,380,200],
+  a:"One run gives one random-looking result. So the machine repeats the program hundreds or thousands of times, and the ordinary computer counts how often each result appears.",
+  b:"Interference piles probability on the answers you want. The count shows it: in this example, 00 and 11 dominate, and the leftovers are noise.",
+  c:"The bar heights are invented to show the idea. They do not come from a real machine.", g:"Illustration"},
+ {t:"8. Many noisy qubits make one good qubit",
+  f:[880,420,380,190],
+  a:"Real qubits make errors. Error correction uses many of them to guard one. In this small layout, 9 hold data and 8 keep checking for mistakes, so 17 noisy qubits stand in for 1 reliable one.",
+  b:"Useful machines are expected to need very many of these groups. Estimates for large jobs often run to millions of physical qubits, and they keep changing.",
+  c:"The 17-qubit layout is the smallest surface code (2d squared minus 1, with d = 3). It is drawn as a sketch, not an exact diagram, and the large-machine figures are estimates.", g:"Textbook, estimates change"}
+];
+let cur = 1, timer = null;
+const $ = id => document.getElementById(id);
+function show(n){
+  cur = Math.max(1, Math.min(STEPS.length, n));
+  document.querySelectorAll('.s').forEach(g => g.classList.toggle('on', +g.dataset.s <= cur));
+  const s = STEPS[cur-1], f = $('focus');
+  f.setAttribute('x', s.f[0]); f.setAttribute('y', s.f[1]); f.setAttribute('width', s.f[2]); f.setAttribute('height', s.f[3]);
+  $('t').textContent = s.t; $('a').textContent = s.a; $('b').textContent = s.b; $('c').textContent = s.c;
+  const tg = $('tag'); tg.textContent = s.g; tg.className = 'tag' + (/estimates|rounded/.test(s.g) ? ' warn' : '');
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i === cur-1));
+}
+STEPS.forEach((s,i) => { const d = document.createElement('button'); d.className = 'dot'; d.title = s.t; d.setAttribute('aria-label', s.t); d.onclick = () => { stop(); show(i+1); }; $('dots').appendChild(d); });
+function stop(){ if (timer) { clearInterval(timer); timer = null; $('play').textContent = 'Play all'; } }
+$('prev').onclick = () => { stop(); show(cur-1); };
+$('next').onclick = () => { stop(); show(cur+1); };
+$('play').onclick = () => { if (timer) { stop(); return; } show(1); $('play').textContent = 'Stop'; timer = setInterval(() => { if (cur >= STEPS.length) stop(); else show(cur+1); }, 9000); };
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stop(); show(cur+1); } if (e.key === 'ArrowLeft') { stop(); show(cur-1); } });
+show(1);
+</script>
+</body>
+</html>

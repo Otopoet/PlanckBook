@@ -181,6 +181,14 @@
           "path": "chapter-05/quantum_interference.html",
           "type": "lab",
           "teaches": "amplitude interference · phase"
+        },
+        {
+          "code": "5.5",
+          "title": "How a quantum computer is built",
+          "desc": "An eight-step walk through a superconducting machine: the chip, the cold stages, the wires in and out, and the repeated runs that turn single results into probabilities.",
+          "path": "chapter-05/hardware.html",
+          "type": "lab",
+          "teaches": "machine anatomy · dilution refrigerator · shots"
         }
       ],
       "assets": [
