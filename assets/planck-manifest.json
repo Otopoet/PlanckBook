@@ -24,12 +24,12 @@
     {
       "n": 1,
       "title": "The Smallest Meadow",
-      "blurb": "Where it begins: the smallest unit of the world. A classical bit sits in one box; the quantum version is a cloud of where-it-might-be.",
+      "blurb": "Where the quantum idea starts: a single quantum object. A classical bit sits in one box; a qubit’s state is a cloud of where-it-might-be. The meadow is a drawing, and the cloud is measured fact.",
       "components": [
         {
           "code": "1.1",
           "title": "Bit vs qubit",
-          "desc": "A classical pebble sits in the 0 box or the 1 box. A qubit is a smeared cloud over both at once — toggle between them. No Bloch angles, no maths, just the leap.",
+          "desc": "A classical pebble sits in the 0 box or the 1 box. A qubit’s state is a blend of both boxes, with weights that set the odds — toggle between them. No Bloch angles, no maths, just the leap.",
           "path": "chapter-01/bit-vs-qubit.html",
           "type": "lab",
           "teaches": "classical bit vs qubit · superposition (intuitive)"
