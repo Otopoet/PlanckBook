@@ -76,6 +76,7 @@
   .foamtools{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; opacity:.4;
     pointer-events:none; transition:opacity .3s}
   .foamtools.live{opacity:1; pointer-events:auto}
+  .drawnote{margin-top:10px; font-size:.82rem; line-height:1.45; color:var(--muted)}
 
   .epilogue{color:var(--muted); font-size:14.5px; max-width:780px; margin:30px 0 0;
     border-top:1px solid var(--line); padding-top:18px}
@@ -95,15 +96,16 @@
 <div class="wrap">
   <div class="eyebrow">PLANCK · PROLOGUE</div>
   <h1>The descent to the meadow</h1>
-  <p class="lead">The Planck scale is not a place you reach by travelling through matter — it is a
-    destination you reach by travelling through <em>scale</em>. Drag downward, or press
+  <p class="lead">The Planck length is not a place you reach by travelling through matter — it is a
+    number you reach by travelling through <em>scale</em>. Drag downward, or press
     <em>Descend</em>, and fall through powers of ten: grass, cell, atom, nucleus, quark — until light
-    fails, the instruments run out, and spacetime itself turns to foam.</p>
+    fails, the instruments run out, and we reach the Planck length, the point where our two best theories
+    stop agreeing. What lies below it is not known; the meadow drawn here is an illustration.</p>
 
   <div class="stage" id="stage">
     <h2 class="sr-only">An interactive descent through scale, from one metre down to the Planck length
       (10⁻³⁵ m), showing how light, then electrons, then colliders, then pure deduction become our only
-      messengers, ending in the quantum foam where superposition and entanglement appear.</h2>
+      messengers, ending at the Planck length, a limit of current theory drawn here as a meadow of grains. The grains are an illustration, not a measurement.</h2>
     <canvas id="c" aria-label="Scale descent visualisation. Use the slider below to change depth."></canvas>
     <div class="hint">drag down to descend ↓</div>
   </div>
@@ -127,6 +129,9 @@
         <button class="btn" id="superpose">Show a superposition</button>
         <button class="btn" id="entangle">Entangle a pair</button>
       </div>
+      <p class="drawnote" id="drawnote">A drawing, not a measurement. No experiment has reached this scale, and
+        whether space has grains is unknown. Superposition and entanglement are measured in atoms, ions,
+        molecules and circuits, many orders of magnitude above it.</p>
     </div>
     <div class="panel">
       <div class="meter">
@@ -134,23 +139,25 @@
         <div class="track"><div class="fill" id="lightfill" style="background:var(--gold)"></div></div>
       </div>
       <div class="meter">
-        <div class="mlabel"><b>Time</b><span id="timestate">a steady river</span></div>
+        <div class="mlabel"><b>Time</b><span id="timestate">unchanged: atomic clocks tick on atoms</span></div>
         <div class="track"><div class="fill" id="timefill" style="background:var(--cyan)"></div></div>
       </div>
       <div class="meter">
-        <div class="mlabel"><b>Gravity</b><span id="gravstate">the weakest force</span></div>
+        <div class="mlabel"><b>Gravity</b><span id="gravstate">the weakest force, negligible here</span></div>
         <div class="track"><div class="fill" id="gravfill" style="background:var(--magenta)"></div></div>
       </div>
     </div>
   </div>
 
   <p class="epilogue"><b>What you are watching.</b> Every path — through grass, through a star’s core,
-    through the empty space between galaxies — ends at the same shore. Strip away the “stuff” and the
-    same quantum vacuum remains. The meadow is beneath every point in the universe. We cannot
-    <em>see</em> Planck; we deduce it, from a marriage of three constants — the speed of light
+    through the air in the room — meets the same quantum rules, because the same equations describe the
+    electrons in a dewdrop and in a star. The foot of the ladder is a number, not a place. No instrument can
+    reach it; we compute it, from a marriage of three constants — the speed of light
     <span style="font-family:var(--mono);color:var(--gold)">c</span>, the gravitational constant
     <span style="font-family:var(--mono);color:var(--gold)">G</span>, and the quantum of action
-    <span style="font-family:var(--mono);color:var(--gold)">ℏ</span>.</p>
+    <span style="font-family:var(--mono);color:var(--gold)">ℏ</span>. Enlarge the Planck length to a grain of
+    sand and a proton would span about eleven light-years. Below that scale, general relativity and quantum
+    theory give no answers anyone can trust, and whether space is smooth or grainy is an open question.</p>
 </div>
 
 <script>
@@ -211,11 +218,11 @@
     {e:-14,  s:'10 femtometres',    sub:'the nucleus',          rel:'The atomic nucleus', seen:'a tunnelling needle',
       note:'We no longer look — we touch, one atom at a time, reading the terrain like a face in the dark.'},
     {e:-15.3,s:'1 femtometre',      sub:'quarks & gluons',      rel:'Quarks bound by gluons', seen:'particle colliders',
-      note:'We conjure storms, and reconstruct the creature from the shape of the lightning it leaves behind.'},
+      note:'We conjure storms in the 27-kilometre ring of the Large Hadron Collider, and reconstruct the debris to learn what was there.'},
     {e:-25,  s:'the long gulf',     sub:'beyond every probe',   rel:'Beyond the reach of any instrument', seen:'pure deduction',
-      note:'No probe can reach here. We trust the internal logic of the equations — c, G, ℏ.'},
-    {e:-35,  s:'1.6 × 10⁻³⁵ m',     sub:'the Planck length',    rel:'The meadow — where Planck lives', seen:'reason alone',
-      note:'Spacetime turns to foam. It takes ten million trillion shimmers, side by side, to span a single proton.'}
+      note:'No probe can reach here. We can only compute which length c, G and ℏ combine to give.'},
+    {e:-35,  s:'1.6 × 10⁻³⁵ m',     sub:'the Planck length',    rel:'The foot of the ladder — a limit of our theories, drawn as a meadow', seen:'arithmetic alone',
+      note:'A number, not a place. It would take about a hundred million trillion Planck lengths, side by side, to span a proton. No experiment has reached this scale, and the grains drawn here are an illustration.'}
   ];
 
   var depth = 0;             // 0 (surface) .. 1 (Planck)
@@ -329,7 +336,7 @@
       var g=0.45+0.45*Math.abs(ph);
       soft(ax,yy,Rr*0.13,'#28e0d0',a*g); soft(bx,yy,Rr*0.13,'#28e0d0',a*g);
       ctx.fillStyle=rgba('#8a93b0',a*0.9); ctx.textAlign='center'; ctx.font='12px '+getComputedStyle(document.body).getPropertyValue('--mono');
-      ctx.fillText('a duet across the foam', (ax+bx)/2, yy+Rr*0.36);
+      ctx.fillText('a pair that share one state', (ax+bx)/2, yy+Rr*0.36);
     }
   }
 
@@ -394,14 +401,14 @@
     }
     // meters
     var light=clamp01((e+8)/3);                 // 1 at e≥-5, 0 by e=-8
-    var time=clamp01((-e-14)/9);                // begins ~-14, full by ~-23
-    var grav=clamp01((-e-19)/16);               // swells -19 → -35
+    var time=1;                                  // time does not change on the way down: atomic clocks tick on atoms
+    var grav=clamp01((-e-31)/4);               // gravity only matters to the theory in the last decades
     $('lightfill').style.width=(light*100)+'%';
     $('timefill').style.width=(time*100)+'%';
     $('gravfill').style.width=(grav*100)+'%';
     $('lightstate').textContent = light>0.66?'carrying the image':light>0.05?'failing':'gone';
-    $('timestate').textContent = time<0.1?'a steady river':time<0.7?'fragmenting':'pulsing, not flowing';
-    $('gravstate').textContent = grav<0.1?'the weakest force':grav<0.7?'swelling':'architect of the foam';
+    $('timestate').textContent = 'unchanged: atomic clocks tick on atoms';
+    $('gravstate').textContent = grav<0.1?'the weakest force, negligible here':grav<0.9?'nearing the limit of our theories':'must meet quantum theory; untested';
     var live = depth>0.9; var ft=$('foamtools'); if(live!==ft.classList.contains('live')) ft.classList.toggle('live',live);
   }
   function sup(n){ var map={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return (''+n).split('').map(function(c){return map[c]||c;}).join(''); }
@@ -421,7 +428,7 @@
   $('entangle').addEventListener('click',function(){entOn=!entOn;});
 
   // quick-jump chips
-  var JUMPS=[['Surface',0],['Cell',5/35],['Atom',10/35],['Nucleus',14/35],['Quarks',15.3/35],['The foam',1]];
+  var JUMPS=[['Surface',0],['Cell',5/35],['Atom',10/35],['Nucleus',14/35],['Quarks',15.3/35],['Planck length',1]];
   var chips=$('chips');
   JUMPS.forEach(function(j){ var b=document.createElement('button'); b.className='chip'; b.textContent=j[0];
     b.addEventListener('click',function(){playing=false; tween=true; tweenTo=j[1]; play.textContent='▼ Descend';}); chips.appendChild(b); });

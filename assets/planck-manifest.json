@@ -8,12 +8,12 @@
       "n": 0,
       "label": "PROLOGUE",
       "title": "Setting Out for the Bottom",
-      "blurb": "Before the descent: the double-slit doorway, then a journey down through scale — grass to cell to atom to the Planck foam, where the meadow's first shimmers appear.",
+      "blurb": "Before the descent: the double-slit doorway, then a descent through scale — grass to cell to atom to the Planck length, the limit of our theories, drawn as a meadow. The meadow is an illustration; the quantum behaviour itself is measured far above it.",
       "components": [
         {
           "code": "0.1",
           "title": "The descent to the meadow",
-          "desc": "Travel down through powers of ten — blade of grass, cell, molecule, atom, nucleus, quark — until light fails, the instruments run out, and spacetime turns to foam. The first shimmers of superposition and entanglement appear at the bottom.",
+          "desc": "Travel down through powers of ten — blade of grass, cell, molecule, atom, nucleus, quark — until light fails, the instruments run out, and we reach the Planck length, where our two best theories stop agreeing. The foot of the ladder is a limit of theory, not a measurement, and the grains drawn there are an illustration. Superposition and entanglement are shown for illustration; they are measured in atoms, ions and circuits.",
           "path": "prologue/the-descent.html",
           "type": "lab",
           "teaches": "scale · the Planck length · why the quantum world is hidden"
@@ -24,12 +24,12 @@
     {
       "n": 1,
       "title": "The Smallest Meadow",
-      "blurb": "Where it begins: the smallest unit of the world. A classical bit sits in one box; the quantum version is a cloud of where-it-might-be.",
+      "blurb": "Where the quantum idea starts: a single quantum object. A classical bit sits in one box; a qubit’s state is a cloud of where-it-might-be. The meadow is a drawing, and the cloud is measured fact.",
       "components": [
         {
           "code": "1.1",
           "title": "Bit vs qubit",
-          "desc": "A classical pebble sits in the 0 box or the 1 box. A qubit is a smeared cloud over both at once — toggle between them. No Bloch angles, no maths, just the leap.",
+          "desc": "A classical pebble sits in the 0 box or the 1 box. A qubit’s state is a blend of both boxes, with weights that set the odds — toggle between them. No Bloch angles, no maths, just the leap.",
           "path": "chapter-01/bit-vs-qubit.html",
           "type": "lab",
           "teaches": "classical bit vs qubit · superposition (intuitive)"
